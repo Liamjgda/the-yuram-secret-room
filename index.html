@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -157,15 +158,8 @@ button{font-family:inherit;cursor:pointer}
 .signature{color:var(--pink);font-family:'Cormorant Garamond',serif;font-size:25px;margin-top:30px}
 
 /* ROOM 05 - BIRTHDAY CAKE */
-.cake-stage{
-  max-width:650px;margin:auto;min-height:570px;padding:35px 18px;
-  border:1px solid #604759;text-align:center;position:relative;overflow:hidden;
-  background:radial-gradient(ellipse at 50% 65%,#46283d 0%,#241522 42%,#100d14 100%);
-}
-.cake-stage:before,.cake-stage:after{
-  content:"✧";position:absolute;color:#c58b9f55;font-size:25px;
-  animation:cakeTwinkle 3s ease-in-out infinite;
-}
+.cake-stage{max-width:650px;margin:auto;min-height:570px;padding:35px 18px;border:1px solid #604759;text-align:center;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 65%,#46283d 0%,#241522 42%,#100d14 100%)}
+.cake-stage:before,.cake-stage:after{content:"✧";position:absolute;color:#c58b9f55;font-size:25px;animation:cakeTwinkle 3s ease-in-out infinite}
 .cake-stage:before{top:35px;left:12%}
 .cake-stage:after{right:13%;top:90px;animation-delay:1s}
 @keyframes cakeTwinkle{0%,100%{opacity:.25;transform:scale(.8)}50%{opacity:1;transform:scale(1.3)}}
@@ -210,6 +204,85 @@ button{font-family:inherit;cursor:pointer}
 .wish-final .wish-sparkle{font-size:28px;color:var(--pink);margin-bottom:12px}
 .cake-hidden{display:none!important}
 
+/* ROOM 06 - 100 LITTLE REASONS */
+.reasons-stage{
+  max-width:700px;margin:auto;padding:30px 18px 40px;
+  border:1px solid #604759;
+  background:radial-gradient(ellipse at top,#30202e,#17111b 65%,#100d14);
+  text-align:center;
+}
+.reasons-intro{
+  color:#cbb8c7;font-size:12px;line-height:2;
+  max-width:430px;margin:0 auto 25px;
+}
+.reasons-counter{
+  color:var(--pink);font-size:10px;letter-spacing:3px;
+  margin-bottom:12px;
+}
+.reasons-progress{
+  width:100%;height:3px;background:#3a2937;
+  margin:0 auto 30px;max-width:450px;overflow:hidden;
+}
+.reasons-progress-fill{
+  height:100%;width:0;background:linear-gradient(90deg,#9b536f,#f0c4d6);
+  transition:width .4s ease;
+}
+.reasons-grid{
+  display:grid;grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:12px;max-width:490px;margin:auto;
+}
+.reason-heart{
+  aspect-ratio:1;border:1px solid #62475a;
+  background:linear-gradient(145deg,#291b29,#17111b);
+  color:#c58b9f;font-size:23px;
+  transition:.3s;position:relative;
+}
+.reason-heart:hover{
+  transform:translateY(-4px) scale(1.06);
+  border-color:#e6a9c0;box-shadow:0 0 18px #c58b9f44;
+}
+.reason-heart.opened{
+  color:#f6dce8;background:linear-gradient(145deg,#75425e,#3a2236);
+  border-color:#d99ab5;
+}
+.reason-heart:active{transform:scale(.92)}
+.reason-display{
+  max-width:470px;min-height:125px;margin:30px auto 0;
+  padding:25px 18px;border:1px solid #76536a;
+  background:#1d1420;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  animation:appear .5s ease;
+}
+.reason-display .reason-number{
+  color:var(--pink);font-size:9px;letter-spacing:3px;
+  margin-bottom:12px;
+}
+.reason-display .reason-text{
+  color:#f0dce6;font-family:'Cormorant Garamond',serif;
+  font-size:clamp(21px,5vw,28px);line-height:1.5;
+}
+.reason-display .reason-placeholder{
+  color:#958493;font-size:11px;line-height:2;
+}
+.reasons-secret{
+  max-width:500px;margin:35px auto 0;padding:30px 18px;
+  border:1px solid #9b7189;background:linear-gradient(145deg,#30202e,#17111b);
+  animation:appear .9s ease;
+}
+.reasons-secret .secret-star{color:#f3d7e5;font-size:30px;margin-bottom:15px}
+.reasons-secret h3{
+  font-family:'Cormorant Garamond',serif;font-size:32px;
+  font-weight:400;color:#f2d6e4;margin-bottom:15px;
+}
+.reasons-secret p{
+  color:#d6c3d0;font-family:'Cormorant Garamond',serif;
+  font-size:22px;line-height:1.7;font-style:italic;
+}
+.reasons-secret small{
+  display:block;color:var(--pink);font-size:9px;
+  letter-spacing:3px;margin-top:20px;
+}
+
 /* EMPTY ROOMS */
 .empty-room-space{min-height:280px;max-width:700px;margin:auto;border:1px dashed #493541;background:linear-gradient(145deg,#171219,#100d13);display:flex;align-items:center;justify-content:center;text-align:center;padding:30px}
 .empty-room-space span{display:block;color:#705365;font-size:35px;margin-bottom:18px}
@@ -223,6 +296,8 @@ button{font-family:inherit;cursor:pointer}
 .final-gift-stage{padding:30px 15px}
 .cake-scene{transform:scale(.88);transform-origin:bottom center;margin-bottom:-20px}
 .cake-stage{padding-left:10px;padding-right:10px}
+.reasons-grid{gap:8px}
+.reason-heart{font-size:19px}
 }
 @media(prefers-reduced-motion:reduce){
 .gift-reveal *, .gift-box *, .birthday-message *, .flame{animation-duration:.01ms!important}
@@ -282,7 +357,7 @@ button{font-family:inherit;cursor:pointer}
       <span class="room-number">05</span><h2>THE BIRTHDAY CAKE</h2><p>Make a wish, my sweet snowflake.</p>
     </button>
     <button class="room-card" onclick="openRoom('reasons')">
-      <span class="room-number">06</span><h2>THE REASONS</h2><p>A few things about you.</p>
+      <span class="room-number">06</span><h2>100 LITTLE REASONS</h2><p>A hundred little things I love about you.</p>
     </button>
     <button class="room-card" onclick="openRoom('moments')">
       <span class="room-number">07</span><h2>THE MOMENTS</h2><p>Some things deserve their own place.</p>
@@ -426,26 +501,19 @@ button{font-family:inherit;cursor:pointer}
     <div class="cake-label">A WISH JUST FOR YOU</div>
     <h3 class="cake-title">Make This Moment Yours</h3>
     <p class="cake-description" id="cake-description">
-      Five little candles, five little wishes.<br>
-      Get ready...
+      Five little candles, five little wishes.<br>Get ready...
     </p>
-
     <div class="cake-countdown" id="cake-countdown">5</div>
 
     <div class="cake-scene">
       <div class="cake-glow"></div>
       <div class="cake-plate"></div>
       <div class="cake-bottom"></div>
-
       <div class="cake-top">
-        <span class="cake-drip"></span>
-        <span class="cake-drip"></span>
-        <span class="cake-drip"></span>
-        <span class="cake-drip"></span>
+        <span class="cake-drip"></span><span class="cake-drip"></span>
+        <span class="cake-drip"></span><span class="cake-drip"></span>
       </div>
-
       <div class="cake-decoration">✧ · ✧ · ✧</div>
-
       <div class="candles" id="candles">
         <div class="candle" data-candle="0" onclick="extinguishCandle(0)"><span class="flame"></span><span class="smoke"></span></div>
         <div class="candle" data-candle="1" onclick="extinguishCandle(1)"><span class="flame"></span><span class="smoke"></span></div>
@@ -455,40 +523,62 @@ button{font-family:inherit;cursor:pointer}
       </div>
     </div>
 
-    <p class="cake-instruction" id="cake-instruction">
-      When the countdown ends, tap each candle to put it out.
-    </p>
+    <p class="cake-instruction" id="cake-instruction">When the countdown ends, tap each candle to put it out.</p>
     <div class="cake-progress" id="cake-progress">5 CANDLES STILL GLOWING</div>
 
     <div class="wish-panel cake-hidden" id="wish-panel">
       <div class="wish-star">✧</div>
       <h3>MAKE A WISH</h3>
-      <p>
-        Close your eyes for a moment.<br>
-        Think of something your heart truly wishes for.<br>
-        This little moment is all yours.
-      </p>
+      <p>Close your eyes for a moment.<br>Think of something your heart truly wishes for.<br>This little moment is all yours.</p>
       <button class="primary-btn" onclick="makeWish()">I MADE A WISH ✨</button>
     </div>
 
     <div class="wish-final cake-hidden" id="wish-final">
       <div class="wish-sparkle">✧ ✦ ✧</div>
       <h3>Happy Birthday, My Sweet Snowflake.</h3>
-      <p>
-        I hope this new chapter of your life brings you everything your heart has been waiting for.
-      </p>
+      <p>I hope this new chapter of your life brings you everything your heart has been waiting for.</p>
     </div>
   </div>
 </section>
 
-<!-- ROOM 06 -->
+<!-- ROOM 06 - 100 LITTLE REASONS -->
 <section id="reasons" class="room hidden">
   <button class="back-btn" onclick="goHome()">← BACK TO HOME</button>
+
   <div class="room-heading">
-    <div class="eyebrow">ROOM 06</div><h2>The Reasons</h2>
-    <p>A few things about you.</p>
+    <div class="eyebrow">ROOM 06</div>
+    <h2>100 Little Reasons</h2>
+    <p>A hundred little things I love about you.</p>
   </div>
-  <div class="empty-room-space"><div><span>♡</span><p>THIS LITTLE SPACE IS WAITING FOR SOMETHING</p></div></div>
+
+  <div class="reasons-stage">
+    <p class="reasons-intro">
+      Every heart holds a little reason.
+      Open them one by one and discover
+      a hundred things that make you special.
+    </p>
+
+    <div class="reasons-counter" id="reasons-counter">0 / 100 REASONS DISCOVERED</div>
+    <div class="reasons-progress">
+      <div class="reasons-progress-fill" id="reasons-progress-fill"></div>
+    </div>
+
+    <div class="reasons-grid" id="reasons-grid"></div>
+
+    <div class="reason-display" id="reason-display">
+      <div class="reason-placeholder">
+        Choose a little heart.<br>
+        There's something waiting inside.
+      </div>
+    </div>
+
+    <div class="reasons-secret hidden" id="reasons-secret">
+      <div class="secret-star">✧ ✦ ✧</div>
+      <h3>One Last Thing...</h3>
+      <p>And if I had to choose again,<br>I'd still choose you.</p>
+      <small>ALWAYS, LIAM.</small>
+    </div>
+  </div>
 </section>
 
 <!-- ROOM 07 -->
@@ -540,18 +630,24 @@ document.getElementById("password").addEventListener("keydown",function(e){
 
 /* ROOMS */
 const roomIds=["memories","unsaid","little","final","playlist","reasons","moments","surprises"];
+
 function openRoom(room){
   document.getElementById("home").classList.add("hidden");
   roomIds.forEach(id=>document.getElementById(id).classList.add("hidden"));
   document.getElementById(room).classList.remove("hidden");
+
   if(room==="little"&&!puzzleStarted){
     shufflePuzzle();puzzleStarted=true;
   }
   if(room==="playlist"&&!cakeStarted){
     startCakeCountdown();cakeStarted=true;
   }
+  if(room==="reasons"){
+    initializeReasons();
+  }
   window.scrollTo({top:0,behavior:"smooth"});
 }
+
 function goHome(){
   roomIds.forEach(id=>document.getElementById(id).classList.add("hidden"));
   document.getElementById("home").classList.remove("hidden");
@@ -580,7 +676,9 @@ const letters=[
 امیدوارم همیشه یه دلیل برای خوشحال بودن داشته باشی.
 و امیدوارم بدونی که یکی اینجا هست که واقعاً برات ارزش قائله.`}
 ];
+
 let letterTimer=null;
+
 function openLetter(index,envelope){
   const content=document.getElementById("letter-content");
   if(letterTimer)clearTimeout(letterTimer);
@@ -597,6 +695,7 @@ function openLetter(index,envelope){
     content.scrollIntoView({behavior:"smooth",block:"center"});
   },450);
 }
+
 function closeLetter(){
   const content=document.getElementById("letter-content");
   content.classList.add("hidden");
@@ -608,6 +707,7 @@ function closeLetter(){
 /* PUZZLE */
 let puzzleTiles=[],moves=0,puzzleStarted=false,selectedTile=null;
 const puzzleImage="./file_000000009ed48246bce90797ba59e558.webp";
+
 function renderPuzzle(){
   const puzzle=document.getElementById("puzzle");
   puzzle.innerHTML="";
@@ -623,6 +723,7 @@ function renderPuzzle(){
   });
   document.getElementById("moves").textContent=moves;
 }
+
 function selectTile(index){
   if(selectedTile===null){
     selectedTile=index;renderPuzzle();return;
@@ -635,6 +736,7 @@ function selectTile(index){
   selectedTile=null;moves++;
   renderPuzzle();checkWin();
 }
+
 function shufflePuzzle(){
   puzzleTiles=[0,1,2,3,4,5,6,7,8];
   for(let i=puzzleTiles.length-1;i>0;i--){
@@ -645,6 +747,7 @@ function shufflePuzzle(){
   document.getElementById("win-message").classList.add("hidden");
   renderPuzzle();
 }
+
 function checkWin(){
   if(puzzleTiles.every((piece,index)=>piece===index)){
     document.getElementById("win-message").classList.remove("hidden");
@@ -653,6 +756,7 @@ function checkWin(){
 
 /* FINAL GIFT */
 let giftUnlocked=false,giftRevealTimer=null;
+
 function unlockGift(){
   if(giftUnlocked)return;
   const answer=document.getElementById("gift-answer").value.trim().toLowerCase();
@@ -673,9 +777,11 @@ function unlockGift(){
     document.getElementById("gift-answer").value="";
   }
 }
+
 document.getElementById("gift-answer").addEventListener("keydown",function(e){
   if(e.key==="Enter")unlockGift();
 });
+
 function createGiftParticles(){
   const container=document.getElementById("gift-particles");
   container.innerHTML="";
@@ -696,6 +802,7 @@ function createGiftParticles(){
     container.appendChild(particle);
   }
 }
+
 function startGiftReveal(){
   const reveal=document.getElementById("gift-reveal");
   createGiftParticles();
@@ -704,6 +811,7 @@ function startGiftReveal(){
   giftRevealTimer=setTimeout(()=>reveal.classList.add("exploding"),1800);
   giftRevealTimer=setTimeout(()=>reveal.classList.add("show-message"),2450);
 }
+
 function closeGiftReveal(){
   const reveal=document.getElementById("gift-reveal");
   reveal.classList.remove("active","exploding","show-message");
@@ -769,7 +877,7 @@ function extinguishCandle(index){
 
   const remaining=candlesOut.filter(done=>!done).length;
   document.getElementById("cake-progress").textContent=
-    remaining===0?"ALL FIVE CANDLES ARE OUT":" "+remaining+" CANDLES STILL GLOWING";
+    remaining===0?"ALL FIVE CANDLES ARE OUT":remaining+" CANDLES STILL GLOWING";
 
   if(remaining===0){
     document.getElementById("cake-instruction").textContent="You did it. Now there's one more little thing...";
@@ -785,9 +893,7 @@ function makeWish(){
   if(wishMade)return;
   wishMade=true;
 
-  const panel=document.getElementById("wish-panel");
-  panel.classList.add("cake-hidden");
-
+  document.getElementById("wish-panel").classList.add("cake-hidden");
   const final=document.getElementById("wish-final");
   final.classList.remove("cake-hidden");
 
@@ -826,7 +932,54 @@ cakeStyle.textContent=`
   100%{opacity:0;transform:translateY(-100px) scale(1.4) rotate(100deg)}
 }`;
 document.head.appendChild(cakeStyle);
-</script>
 
-</body>
-  </html>
+/* ROOM 06 - 100 LITTLE REASONS */
+const reasons=[
+"Your voice makes everything feel softer.",
+"You make ordinary days feel special.",
+"I love how independent you are.",
+"Your little stubborn moments.",
+"The way you make me smile without trying.",
+"Your beautiful voice.",
+"The way you see the world.",
+"Your strength, even on difficult days.",
+"How you never stop being yourself.",
+"Your lovely little habits.",
+"Your unexpected kindness.",
+"The way you make everything feel different.",
+"Your laugh, even when I pretend not to notice.",
+"How you can be so cold and so lovable.",
+"Your confidence.",
+"The way you speak.",
+"Your beautiful heart.",
+"How you stay true to yourself.",
+"Your unique way of thinking.",
+"The little details about you.",
+"Your patience.",
+"Your honesty.",
+"The way you make me feel understood.",
+"Your independence.",
+"Your sense of humor.",
+"How you can make me smile with one message.",
+"Your unexpected sweetness.",
+"The way you carry yourself.",
+"Your lovely personality.",
+"Your quiet moments.",
+"How you never feel ordinary to me.",
+"Your determination.",
+"The way you express yourself.",
+"Your beautiful mind.",
+"Your little reactions.",
+"How you make distance feel smaller.",
+"Your special way of talking.",
+"The way you make me curious about everything.",
+"Your confidence in who you are.",
+"Your softness beneath that cold side.",
+"Your little expressions.",
+"How you always stay in my thoughts.",
+"Your unique energy.",
+"The way you make memories unforgettable.",
+"Your lovely voice messages.",
+"How you can change my mood.",
+"Your strength and courage.",
+"Your 
