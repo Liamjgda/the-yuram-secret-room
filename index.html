@@ -5,34 +5,49 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Yuram's Secret Room</title>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Montserrat:wght@300;400;500;600&family=Vazirmatn:wght@300;400;500;600&display=swap" rel="stylesheet">
+
 <style>
 :root{--bg:#09080b;--panel:#171219;--pink:#c58b9f;--light:#ead8df;--silver:#aaa5b0;--muted:#77717d}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--bg);color:var(--light);font-family:Montserrat,sans-serif;min-height:100vh;overflow-x:hidden}
-button{font:inherit;cursor:pointer}.hidden{display:none!important}
+button{font:inherit;cursor:pointer}
+.hidden{display:none!important}
+
 #login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:25px;text-align:center;background:radial-gradient(circle at 50% 40%,#38202e,#100d13 55%,#09080b 85%)}
-.login-box{width:100%;max-width:430px}.small-label,.eyebrow,.room-number{color:var(--pink);font-size:10px;letter-spacing:4px}
-.small-label{margin-bottom:25px}.login-box h1,.hero h1,.room-heading h2,.room-card h2,.letter-content h3,.final-card h3,.cake-title,.wish-panel h3,.wish-final h3{font-family:"Cormorant Garamond",serif;font-weight:400}
-.login-box h1{font-size:clamp(45px,12vw,70px);margin-bottom:10px}.login-box>p{color:var(--silver);font-size:12px;letter-spacing:2px;margin-bottom:35px}
+.login-box{width:100%;max-width:430px}
+.small-label,.eyebrow,.room-number{color:var(--pink);font-size:10px;letter-spacing:4px}
+.small-label{margin-bottom:25px}
+.login-box h1,.hero h1,.room-heading h2,.room-card h2,.letter-content h3,.final-card h3,.cake-title,.wish-panel h3,.wish-final h3{font-family:"Cormorant Garamond",serif;font-weight:400}
+.login-box h1{font-size:clamp(45px,12vw,70px);margin-bottom:10px}
+.login-box>p{color:var(--silver);font-size:12px;letter-spacing:2px;margin-bottom:35px}
 .login-box input,.gift-answer-area input{width:100%;padding:15px;background:#171219;border:1px solid #51404c;color:white;outline:none;text-align:center;letter-spacing:3px;margin-bottom:15px}
 .primary-btn{border:1px solid var(--pink);background:transparent;color:var(--light);padding:13px 25px;letter-spacing:2px;font-size:10px;transition:.3s}
 .primary-btn:hover{background:var(--pink);color:#160d13}
 #error,.gift-error{color:#e5a0b4;font-size:11px;margin-top:15px;min-height:15px}
+
 #website{min-height:100vh;padding:30px 18px 70px;background:radial-gradient(ellipse at top,#24151f,#0d0b10 60%,#09080b)}
 .topbar{max-width:950px;margin:0 auto 65px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #332631;padding-bottom:17px}
-.brand{font-family:"Cormorant Garamond",serif;font-size:22px;letter-spacing:2px}.topbar span{color:var(--pink);font-size:9px;letter-spacing:3px}
-.hero{text-align:center;margin:0 auto 65px}.hero .eyebrow{margin-bottom:18px}.hero h1{font-size:clamp(48px,12vw,85px);line-height:1}
+.brand{font-family:"Cormorant Garamond",serif;font-size:22px;letter-spacing:2px}
+.topbar span{color:var(--pink);font-size:9px;letter-spacing:3px}
+.hero{text-align:center;margin:0 auto 65px}
+.hero .eyebrow{margin-bottom:18px}
+.hero h1{font-size:clamp(48px,12vw,85px);line-height:1}
 .hero p{margin-top:20px;color:var(--silver);font-size:12px;letter-spacing:1px}
+
 .rooms{max-width:850px;margin:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}
 .room-card{min-height:175px;border:1px solid #463440;background:linear-gradient(145deg,#211720,#110e14);padding:25px 18px;text-align:left;color:var(--light);position:relative;overflow:hidden;transition:.3s}
 .room-card:hover{border-color:var(--pink);transform:translateY(-4px)}
-.room-card h2{font-size:29px;margin:18px 0 8px}.room-card p{font-size:10px;color:var(--silver);letter-spacing:1px}
+.room-card h2{font-size:29px;margin:18px 0 8px}
+.room-card p{font-size:10px;color:var(--silver);letter-spacing:1px}
 .room-card:after{content:"✧";position:absolute;right:18px;bottom:10px;font-size:30px;color:#705365}
 .room{max-width:850px;margin:auto;animation:appear .5s ease}
 @keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
 .back-btn{color:var(--pink);border:0;background:none;font-size:10px;letter-spacing:2px;margin-bottom:35px}
-.room-heading{text-align:center;margin-bottom:45px}.room-heading .eyebrow{margin-bottom:13px}
-.room-heading h2{font-size:clamp(42px,10vw,65px)}.room-heading p{color:var(--silver);font-size:11px;margin-top:12px}
+.room-heading{text-align:center;margin-bottom:45px}
+.room-heading .eyebrow{margin-bottom:13px}
+.room-heading h2{font-size:clamp(42px,10vw,65px)}
+.room-heading p{color:var(--silver);font-size:11px;margin-top:12px}
+
 #welcome-screen{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:25px;background:radial-gradient(circle at center,#38202e,#171019 55%,#09080b);animation:fadeIn 1s ease both}
 #welcome-screen.leaving{animation:fadeOut .9s ease forwards}
 .welcome-star{color:var(--pink);font-size:38px;margin-bottom:25px;animation:float 2.5s infinite}
@@ -40,32 +55,43 @@ button{font:inherit;cursor:pointer}.hidden{display:none!important}
 .welcome-title{font:400 clamp(45px,12vw,75px)/1.1 "Cormorant Garamond",serif}
 .welcome-subtitle{color:var(--silver);font-size:11px;letter-spacing:2px;margin-top:22px}
 .welcome-line{width:115px;height:1px;background:var(--pink);margin-top:30px}
-@keyframes fadeIn{from{opacity:0}to{opacity:1}}@keyframes fadeOut{to{opacity:0;visibility:hidden}}@keyframes float{50%{transform:translateY(-9px) rotate(15deg)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes fadeOut{to{opacity:0;visibility:hidden}}
+@keyframes float{50%{transform:translateY(-9px) rotate(15deg)}}
+
 .gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;max-width:650px;margin:auto}
-.polaroid{background:#e9e2e4;padding:9px 9px 25px;transform:rotate(-1deg)}.polaroid:nth-child(even){transform:rotate(1.5deg)}
+.polaroid{background:#e9e2e4;padding:9px 9px 25px;transform:rotate(-1deg)}
+.polaroid:nth-child(even){transform:rotate(1.5deg)}
 .polaroid img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;background:#29212a}
 .polaroid p{color:#352731;font:18px "Cormorant Garamond",serif;text-align:center;padding-top:10px}
+
 .letters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 .envelope{min-height:175px;background:linear-gradient(145deg,#261b25,#171119);border:1px solid #695061;color:var(--light);padding:25px 12px;text-align:center}
 .envelope .symbol{display:block;color:var(--pink);font-size:30px;margin-bottom:15px}
-.envelope h3{font:25px "Cormorant Garamond",serif}.envelope small{color:var(--muted);font-size:9px;letter-spacing:2px;display:block;margin-top:9px}
+.envelope h3{font:25px "Cormorant Garamond",serif}
+.envelope small{color:var(--muted);font-size:9px;letter-spacing:2px;display:block;margin-top:9px}
 .letter-content{max-width:620px;margin:35px auto 0;padding:30px 24px;background:#1b141c;border:1px solid #5a4050;text-align:center}
 .letter-content h3{font-size:30px;color:var(--pink);margin-bottom:25px}
 .persian{font-family:Vazirmatn,sans-serif;direction:rtl;text-align:right;line-height:2.5;font-size:14px;color:#e8dce2}
 .close-letter{margin-top:25px}
+
 .little-intro{text-align:center;color:var(--silver);font-size:12px;line-height:2;margin:-15px auto 30px}
 .puzzle-wrap{max-width:390px;margin:auto;padding:15px;border:1px solid #493541;background:#171219}
 .puzzle{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;width:100%;aspect-ratio:1}
 .tile{border:1px solid #493541;background-repeat:no-repeat;background-size:300% 300%;min-width:0;border-radius:4px}
 .tile.selected{border:3px solid #e6a9c0;transform:scale(.94)}
 .puzzle-controls{display:flex;justify-content:center;align-items:center;gap:15px;flex-wrap:wrap;margin-top:20px}
-.puzzle-controls span{font-size:10px;color:var(--silver)}#moves{color:var(--pink)}
+.puzzle-controls span{font-size:10px;color:var(--silver)}
+#moves{color:var(--pink)}
 #win-message{text-align:center;color:var(--pink);font:25px "Cormorant Garamond",serif;margin-top:20px}
 .little-notes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:35px}
 .note{background:#1b141c;border:1px solid #3c2b39;padding:20px 12px;text-align:center;min-height:95px;color:var(--light);font:12px/2 Vazirmatn,sans-serif;direction:rtl}
+
 .final-gift-stage,.cake-stage{max-width:650px;margin:auto;padding:35px 20px;text-align:center;border:1px solid #604759;background:radial-gradient(circle at 50% 35%,#30202f,#1a121d 55%,#100d14);position:relative;overflow:hidden}
-.final-gift-stage{min-height:440px}.final-gift-label,.cake-label{color:var(--pink);font-size:9px;letter-spacing:4px;margin-bottom:15px}
-.final-gift-question{font:clamp(25px,6vw,34px) "Cormorant Garamond",serif;margin-bottom:12px}.final-gift-hint{color:var(--silver);font-size:10px;margin-bottom:25px}
+.final-gift-stage{min-height:440px}
+.final-gift-label,.cake-label{color:var(--pink);font-size:9px;letter-spacing:4px;margin-bottom:15px}
+.final-gift-question{font:clamp(25px,6vw,34px) "Cormorant Garamond",serif;margin-bottom:12px}
+.final-gift-hint{color:var(--silver);font-size:10px;margin-bottom:25px}
 .gift-box-area{height:185px;display:flex;align-items:center;justify-content:center}
 .gift-box{width:145px;height:105px;position:relative;cursor:pointer;filter:drop-shadow(0 12px 20px #0008)}
 .gift-box-base{position:absolute;width:145px;height:85px;bottom:0;background:linear-gradient(135deg,#9b536e,#5c2d49);border:1px solid #d49ab1}
@@ -74,18 +100,24 @@ button{font:inherit;cursor:pointer}.hidden{display:none!important}
 .gift-bow{position:absolute;width:55px;height:25px;left:45px;top:-10px;z-index:3;border:5px solid #e7c9d7;border-radius:50%}
 .gift-lock{position:absolute;z-index:5;left:61px;top:49px;color:#f5dce8;font-size:21px}
 .gift-box.opened .gift-box-lid{transform:translate(-18px,-65px) rotate(-28deg);opacity:0}
-  .gift-answer-area{max-width:340px;margin:10px auto 0}.gift-answer-area input{margin-bottom:13px}
+.gift-answer-area{max-width:340px;margin:10px auto 0}
+.gift-answer-area input{margin-bottom:13px}
 .gift-reveal{position:fixed;inset:0;z-index:2000;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:25px;background:radial-gradient(circle,#382039,#1b1120 55%,#09080b);opacity:0;visibility:hidden;pointer-events:none}
 .gift-reveal.active{visibility:visible;pointer-events:auto;animation:fadeIn 1s forwards}
-.birthday-message{opacity:0;position:relative;z-index:5}.gift-reveal.show-message .birthday-message{animation:appear 1.3s forwards}
+.birthday-message{opacity:0;position:relative;z-index:5}
+.gift-reveal.show-message .birthday-message{animation:appear 1.3s forwards}
 .birthday-message .happy{display:block;color:#fff1f8;font:clamp(43px,11vw,76px) "Cormorant Garamond",serif}
 .birthday-message .snowflake{display:block;color:#e8b9d2;font:italic clamp(34px,9vw,62px) "Cormorant Garamond",serif}
 .gift-reveal-close{position:absolute;top:22px;right:22px;border:1px solid #b98aa5;color:#ead8df;background:#170f1b;padding:9px 13px;font-size:9px;letter-spacing:2px}
 .final-card{max-width:620px;margin:45px auto 0;border:1px solid #604759;background:linear-gradient(145deg,#241722,#120e15);padding:40px 25px;text-align:center}
-.final-card .star{font-size:35px;color:var(--pink);margin-bottom:20px}.final-card h3{font-size:39px;margin-bottom:25px}.final-card .persian{text-align:center}
+.final-card .star{font-size:35px;color:var(--pink);margin-bottom:20px}
+.final-card h3{font-size:39px;margin-bottom:25px}
+.final-card .persian{text-align:center}
 .signature{color:var(--pink);font:25px "Cormorant Garamond",serif;margin-top:30px}
+
 .cake-stage{min-height:570px;padding:35px 18px;background:radial-gradient(ellipse at 50% 65%,#46283d,#241522 50%,#100d14)}
-.cake-title{font-size:clamp(29px,7vw,42px)}.cake-description{color:var(--silver);font-size:11px;line-height:2;margin-top:12px}
+.cake-title{font-size:clamp(29px,7vw,42px)}
+.cake-description{color:var(--silver);font-size:11px;line-height:2;margin-top:12px}
 .cake-countdown{height:42px;margin-top:17px;color:#f4dce8;font:31px "Cormorant Garamond",serif}
 .cake-scene{height:290px;display:flex;align-items:flex-end;justify-content:center;position:relative;margin:5px auto 0;max-width:430px}
 .cake-plate{position:absolute;bottom:16px;width:330px;height:18px;border-radius:50%;background:linear-gradient(#e7d4df,#84717e 55%,#453744)}
@@ -95,15 +127,20 @@ button{font:inherit;cursor:pointer}.hidden{display:none!important}
 .candles{position:absolute;bottom:221px;width:190px;display:flex;justify-content:space-between;z-index:4}
 .candle{width:12px;height:43px;border-radius:3px;background:repeating-linear-gradient(135deg,#f1d9e5 0 5px,#b66f91 5px 9px);position:relative;cursor:pointer}
 .flame{position:absolute;width:13px;height:21px;left:-1px;top:-25px;border-radius:50%;background:radial-gradient(ellipse,#fffbd0 15%,#ffcc75 35%,#f18b62 70%,transparent 73%);animation:flame .55s infinite alternate}
-@keyframes flame{to{transform:rotate(5deg) scale(1.08)}}.candle.out .flame{display:none}.candle.out{opacity:.55}
+@keyframes flame{to{transform:rotate(5deg) scale(1.08)}}
+.candle.out .flame{display:none}
+.candle.out{opacity:.55}
 .cake-instruction{color:#dfc9d4;font-size:11px;line-height:2;min-height:44px;margin-top:12px}
 .cake-progress{color:var(--pink);font-size:10px;letter-spacing:2px;margin:12px 0 20px}
 .wish-panel,.wish-final{max-width:440px;margin:18px auto 0;padding:25px 18px;border:1px solid #9b7189;background:#1b121d}
-.wish-panel h3{font-size:35px;color:#f4dce8}.wish-panel p,.wish-final p{font-size:11px;line-height:2;color:#c9bac6;margin:12px 0 20px}
+.wish-panel h3{font-size:35px;color:#f4dce8}
+.wish-panel p,.wish-final p{font-size:11px;line-height:2;color:#c9bac6;margin:12px 0 20px}
 .wish-final h3{font-size:clamp(27px,7vw,40px);color:#f3d7e5}
 .cake-hidden{display:none!important}
+
 .empty-room-space{min-height:280px;max-width:700px;margin:auto;border:1px dashed #493541;background:#171219;display:flex;align-items:center;justify-content:center;text-align:center;padding:30px}
 .footer{text-align:center;color:#6c5c69;font-size:9px;letter-spacing:3px;margin-top:75px}
+
 #reasons-game{max-width:700px;margin:auto;padding:10px 0 45px}
 .reasons-intro{text-align:center;color:var(--silver);font:13px/2.2 Vazirmatn,sans-serif;margin-bottom:30px}
 .reasons-counter{text-align:center;color:var(--light);font:35px "Cormorant Garamond",serif}
@@ -112,39 +149,178 @@ button{font:inherit;cursor:pointer}.hidden{display:none!important}
 #reasons-progress-fill{height:100%;width:0;background:var(--pink);transition:width .3s}
 .heart-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;max-width:560px;margin:auto}
 .reason-heart-button{min-height:65px;border:1px solid #604759;background:linear-gradient(145deg,#211720,#110e14);color:var(--pink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;transition:.25s}
-.reason-heart-button span{font-size:24px}.reason-heart-button small{font-size:8px;color:var(--muted);letter-spacing:1px}
+.reason-heart-button span{font-size:24px}
+.reason-heart-button small{font-size:8px;color:var(--muted);letter-spacing:1px}
 .reason-heart-button.opened{background:#3a2434;border-color:var(--pink);color:#f2c6d8}
 .reason-display{max-width:560px;min-height:145px;margin:30px auto 0;padding:25px 18px;border:1px solid #604759;background:#1b141c;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
-.reason-heart{font-size:30px;color:var(--pink)}.reason-display small{color:var(--pink);font-size:9px;letter-spacing:3px}
+.reason-heart{font-size:30px;color:var(--pink)}
+.reason-display small{color:var(--pink);font-size:9px;letter-spacing:3px}
 .reason-display p{font:20px "Cormorant Garamond",serif;color:var(--light);line-height:1.5}
 .reason-pop{animation:appear .35s ease}
 #reasons-finale{text-align:center;margin:35px auto 0;padding:35px 20px;border:1px solid #604759;background:linear-gradient(145deg,#241722,#120e15)}
 .final-heart{font-size:45px;color:var(--pink);margin-bottom:15px}
 .final-reason-message{font:clamp(25px,6vw,38px)/1.5 "Cormorant Garamond",serif}
 #reasons-finale>span{display:block;color:var(--pink);font-size:9px;letter-spacing:4px;margin-top:20px}
-@media(max-width:520px){.rooms{gap:10px}.room-card{min-height:155px;padding:18px 12px}.room-card h2{font-size:22px}.gallery{gap:13px}.letters{gap:10px}.envelope{min-height:150px;padding:20px 8px}.envelope h3{font-size:21px}.cake-scene{transform:scale(.88);transform-origin:bottom center;margin-bottom:-20px}.cake-stage{padding-left:10px;padding-right:10px}.heart-grid{gap:6px}.reason-heart-button{min-height:57px}}
+
+/* NEW ANIMATIONS */
+@keyframes softRise{
+  from{opacity:0;transform:translateY(22px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes softZoom{
+  from{opacity:0;transform:scale(.94)}
+  to{opacity:1;transform:scale(1)}
+}
+@keyframes gentleGlow{
+  0%,100%{box-shadow:0 0 0 rgba(197,139,159,0)}
+  50%{box-shadow:0 0 22px rgba(197,139,159,.15)}
+}
+@keyframes heartBeat{
+  0%,100%{transform:scale(1)}
+  50%{transform:scale(1.13)}
+}
+@keyframes sparkle{
+  0%,100%{opacity:.55;transform:rotate(0deg) scale(1)}
+  50%{opacity:1;transform:rotate(12deg) scale(1.12)}
+}
+@keyframes candleGlow{
+  from{filter:drop-shadow(0 0 3px #f5c68a)}
+  to{filter:drop-shadow(0 0 10px #f5c68a)}
+}
+
+.room-heading{animation:softRise .8s ease both}
+.room-heading .eyebrow{animation:sparkle 3s ease-in-out infinite}
+.room-card{animation:softRise .7s ease both}
+.room-card:nth-child(2){animation-delay:.08s}
+.room-card:nth-child(3){animation-delay:.16s}
+.room-card:nth-child(4){animation-delay:.24s}
+.room-card:nth-child(5){animation-delay:.32s}
+.room-card:nth-child(6){animation-delay:.4s}
+.room-card:nth-child(7){animation-delay:.48s}
+.room-card:nth-child(8){animation-delay:.56s}
+.room-card:after{animation:sparkle 3s ease-in-out infinite}
+
+.polaroid{animation:softZoom .8s ease both;transition:transform .35s,box-shadow .35s}
+.polaroid:nth-child(2){animation-delay:.12s}
+.polaroid:nth-child(3){animation-delay:.24s}
+.polaroid:nth-child(4){animation-delay:.36s}
+.polaroid:hover{transform:rotate(0deg) translateY(-7px);box-shadow:0 12px 30px #0008}
+
+.envelope{animation:softRise .7s ease both;transition:transform .35s,border-color .35s,background .35s}
+.envelope:nth-child(2){animation-delay:.1s}
+.envelope:nth-child(3){animation-delay:.2s}
+.envelope:nth-child(4){animation-delay:.3s}
+.envelope:hover{transform:translateY(-6px);border-color:var(--pink)}
+.envelope .symbol{transition:transform .4s}
+.envelope:hover .symbol{transform:translateY(-5px) rotate(-8deg)}
+.envelope.opening{animation:softZoom .45s ease}
+
+.letter-content{animation:softRise .55s ease}
+.note{animation:softZoom .7s ease both;transition:transform .3s,border-color .3s}
+.note:nth-child(2){animation-delay:.1s}
+.note:nth-child(3){animation-delay:.2s}
+.note:nth-child(4){animation-delay:.3s}
+.note:hover{transform:translateY(-5px);border-color:var(--pink)}
+
+.puzzle-wrap{animation:softZoom .8s ease;animation-fill-mode:both}
+.tile{transition:transform .25s,border .25s,filter .25s}
+.tile:hover{filter:brightness(1.2);transform:scale(.97)}
+#win-message{animation:softZoom .6s ease}
+
+.final-gift-stage{animation:softZoom .9s ease;animation-fill-mode:both}
+.gift-box{animation:gentleGlow 3s ease-in-out infinite;transition:transform .4s}
+.gift-box:hover{transform:translateY(-5px) scale(1.03)}
+.gift-box.opened{animation:none}
+.final-card{animation:softRise .9s ease both}
+.final-card .star{animation:sparkle 3s infinite}
+
+.cake-stage{animation:softZoom .9s ease both}
+.cake-title{animation:softRise .8s ease both}
+.cake-plate,.cake-bottom,.cake-top{animation:softRise .8s ease both}
+.cake-top{animation-delay:.1s}
+.flame{animation:flame .55s infinite alternate,candleGlow 1s infinite alternate}
+.wish-panel,.wish-final{animation:softZoom .7s ease both}
+.wish-star{color:var(--pink);font-size:28px;animation:sparkle 2s infinite}
+
+.empty-room-space{animation:softZoom .9s ease both}
+.empty-room-space span{display:block;color:var(--pink);font-size:35px;margin-bottom:20px;animation:float 3s infinite}
+.empty-room-space p{font-size:10px;letter-spacing:2px;color:var(--silver);line-height:2}
+
+.reason-heart-button{animation:softZoom .45s ease both}
+.reason-heart-button:hover{transform:translateY(-4px);border-color:var(--pink);background:#30202d}
+.reason-heart-button.opened span{animation:heartBeat .5s ease}
+.reason-heart-button span{transition:transform .25s}
+.reason-display{animation:softRise .5s ease both}
+.reason-heart{animation:heartBeat 1.6s ease-in-out infinite}
+#reasons-finale{animation:softZoom .9s ease both}
+.final-heart{animation:heartBeat 1.5s infinite}
+
+.primary-btn{transition:background .3s,color .3s,transform .3s,border-color .3s}
+.primary-btn:active{transform:scale(.96)}
+.back-btn{transition:transform .3s,color .3s}
+.back-btn:hover{transform:translateX(-5px);color:#f2c6d8}
+.room-card:active,.envelope:active,.reason-heart-button:active{transform:scale(.97)}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+    scroll-behavior:auto!important;
+    transition-duration:.01ms!important;
+  }
+}
+
+@media(max-width:520px){
+  .rooms{gap:10px}
+  .room-card{min-height:155px;padding:18px 12px}
+  .room-card h2{font-size:22px}
+  .gallery{gap:13px}
+  .letters{gap:10px}
+  .envelope{min-height:150px;padding:20px 8px}
+  .envelope h3{font-size:21px}
+  .cake-scene{transform:scale(.88);transform-origin:bottom center;margin-bottom:-20px}
+  .cake-stage{padding-left:10px;padding-right:10px}
+  .heart-grid{gap:6px}
+  .reason-heart-button{min-height:57px}
+}
 </style>
 </head>
+
 <body>
+
 <section id="login">
   <div class="login-box">
     <div class="small-label">A PRIVATE LITTLE WORLD</div>
     <h1>Yuram's Secret Room</h1>
     <p>Some things are only meant for you.</p>
-    <input type="password" id="password" placeholder="Enter the password">
+    <input type="password" id="password" placeholder="Enter the password" autocomplete="off">
     <button class="primary-btn" id="login-button">OPEN THE DOOR</button>
     <div id="error"></div>
   </div>
 </section>
 
 <main id="website" class="hidden">
+
 <section id="welcome-screen" class="hidden">
-  <div class="welcome-star">✧</div><div class="welcome-small">A LITTLE WORLD MADE FOR YOU</div>
-  <h1 class="welcome-title">Welcome, Yuram.</h1><p class="welcome-subtitle">I'm so glad you're here.</p><div class="welcome-line"></div>
+  <div class="welcome-star">✧</div>
+  <div class="welcome-small">A LITTLE WORLD MADE FOR YOU</div>
+  <h1 class="welcome-title">Welcome, Yuram.</h1>
+  <p class="welcome-subtitle">I'm so glad you're here.</p>
+  <div class="welcome-line"></div>
 </section>
-<header class="topbar"><div class="brand">For Y.</div><span>MADE WITH LOVE</span></header>
+
+<header class="topbar">
+  <div class="brand">For Y.</div>
+  <span>MADE WITH LOVE</span>
+</header>
+
 <section id="home">
-  <div class="hero"><div class="eyebrow">A LITTLE PLACE FOR YOU</div><h1>Welcome, Yuram.</h1><p>I made a little world, and every corner of it is yours.</p></div>
+  <div class="hero">
+    <div class="eyebrow">A LITTLE PLACE FOR YOU</div>
+    <h1>Welcome, Yuram.</h1>
+    <p>I made a little world, and every corner of it is yours.</p>
+  </div>
+
   <div class="rooms">
     <button class="room-card" onclick="openRoom('memories')"><span class="room-number">01</span><h2>THE MEMORIES</h2><p>A few moments worth keeping.</p></button>
     <button class="room-card" onclick="openRoom('unsaid')"><span class="room-number">02</span><h2>THE UNSAID</h2><p>Things I don't always know how to say.</p></button>
@@ -158,7 +334,8 @@ button{font:inherit;cursor:pointer}.hidden{display:none!important}
 </section>
 
 <section id="memories" class="room hidden">
-  <button class="back-btn" onclick="goHome()">← BACK TO HOME</button><div class="room-heading"><div class="eyebrow">ROOM 01</div><h2>The Memories</h2><p>Little moments that mean a lot.</p></div>
+  <button class="back-btn" onclick="goHome()">← BACK TO HOME</button>
+  <div class="room-heading"><div class="eyebrow">ROOM 01</div><h2>The Memories</h2><p>Little moments that mean a lot.</p></div>
   <div class="gallery">
     <div class="polaroid"><img src="IMG_20261031_222640_582.jpg" alt="Memory 1"><p>One of my favorites.</p></div>
     <div class="polaroid"><img src="IMG_20261022_223537_551.jpg" alt="Memory 2"><p>A moment to keep.</p></div>
@@ -168,48 +345,104 @@ button{font:inherit;cursor:pointer}.hidden{display:none!important}
 </section>
 
 <section id="unsaid" class="room hidden">
-  <button class="back-btn" onclick="goHome()">← BACK TO HOME</button><div class="room-heading"><div class="eyebrow">ROOM 02</div><h2>The Unsaid</h2><p>Open whichever letter you want.</p></div>
+  <button class="back-btn" onclick="goHome()">← BACK TO HOME</button>
+  <div class="room-heading"><div class="eyebrow">ROOM 02</div><h2>The Unsaid</h2><p>Open whichever letter you want.</p></div>
   <div class="letters">
     <button class="envelope" onclick="openLetter(0,this)"><span class="symbol">✉</span><h3>Something I never said</h3><small>LETTER NO. 01</small></button>
     <button class="envelope" onclick="openLetter(1,this)"><span class="symbol">✉</span><h3>When I think of you</h3><small>LETTER NO. 02</small></button>
     <button class="envelope" onclick="openLetter(2,this)"><span class="symbol">✉</span><h3>A little confession</h3><small>LETTER NO. 03</small></button>
     <button class="envelope" onclick="openLetter(3,this)"><span class="symbol">✉</span><h3>Just because</h3><small>LETTER NO. 04</small></button>
   </div>
-  <div id="letter-content" class="letter-content hidden"><h3 id="letter-title"></h3><div id="letter-text" class="persian"></div><button class="primary-btn close-letter" onclick="closeLetter()">CLOSE LETTER</button></div>
+  <div id="letter-content" class="letter-content hidden">
+    <h3 id="letter-title"></h3>
+    <div id="letter-text" class="persian"></div>
+    <button class="primary-btn close-letter" onclick="closeLetter()">CLOSE LETTER</button>
+  </div>
 </section>
 
 <section id="little" class="room hidden">
-  <button class="back-btn" onclick="goHome()">← BACK TO HOME</button><div class="room-heading"><div class="eyebrow">ROOM 03</div><h2>The Little Things</h2><p>A little game, made for you.</p></div>
+  <button class="back-btn" onclick="goHome()">← BACK TO HOME</button>
+  <div class="room-heading"><div class="eyebrow">ROOM 03</div><h2>The Little Things</h2><p>A little game, made for you.</p></div>
   <p class="little-intro">Put the pieces back together.<br>Maybe you'll recognize the picture.</p>
-  <div class="puzzle-wrap"><div class="puzzle" id="puzzle"></div><div class="puzzle-controls"><span>Moves: <b id="moves">0</b></span><button class="primary-btn" onclick="shufflePuzzle()">SHUFFLE</button></div><div id="win-message" class="hidden">You did it. ♡</div></div>
-  <div class="little-notes"><div class="note">همین که هستی، خودش قشنگه.</div><div class="note">صدات یکی از چیزاییه که هیچ‌وقت تکراری نمیشه.</div><div class="note">حتی وقتایی که سرد میشی، باز هم دوست‌داشتنی‌ای.</div><div class="note">بین این همه آدم، انتخاب من هنوز تویی.</div></div>
+  <div class="puzzle-wrap">
+    <div class="puzzle" id="puzzle"></div>
+    <div class="puzzle-controls"><span>Moves: <b id="moves">0</b></span><button class="primary-btn" onclick="shufflePuzzle()">SHUFFLE</button></div>
+    <div id="win-message" class="hidden">You did it. ♡</div>
+  </div>
+  <div class="little-notes">
+    <div class="note">همین که هستی، خودش قشنگه.</div>
+    <div class="note">صدات یکی از چیزاییه که هیچ‌وقت تکراری نمیشه.</div>
+    <div class="note">حتی وقتایی که سرد میشی، باز هم دوست‌داشتنی‌ای.</div>
+    <div class="note">بین این همه آدم، انتخاب من هنوز تویی.</div>
+  </div>
 </section>
 
 <section id="final" class="room hidden">
-  <button class="back-btn" onclick="goHome()">← BACK TO HOME</button><div class="room-heading"><div class="eyebrow">ROOM 04</div><h2>The Final Gift</h2><p>There's something I wanted you to know.</p></div>
+  <button class="back-btn" onclick="goHome()">← BACK TO HOME</button>
+  <div class="room-heading"><div class="eyebrow">ROOM 04</div><h2>The Final Gift</h2><p>There's something I wanted you to know.</p></div>
   <div class="final-gift-stage">
-    <div class="final-gift-label">A LITTLE SURPRISE FOR YOU</div><h3 class="final-gift-question">What is the special name you gave me?</h3><p class="final-gift-hint">One little question before you get your gift...</p>
-    <div class="gift-box-area"><div class="gift-box" id="gift-box"><div class="gift-box-base"></div><div class="gift-box-lid"></div><div class="gift-bow"></div><div class="gift-lock">♡</div></div></div>
-    <div class="gift-answer-area" id="gift-answer-area"><input type="text" id="gift-answer" placeholder="Your answer..." autocomplete="off"><button class="primary-btn" onclick="unlockGift()">UNLOCK THE GIFT</button><div class="gift-error" id="gift-error"></div></div>
+    <div class="final-gift-label">A LITTLE SURPRISE FOR YOU</div>
+    <h3 class="final-gift-question">What is the special name you gave me?</h3>
+    <p class="final-gift-hint">One little question before you get your gift...</p>
+    <div class="gift-box-area">
+      <div class="gift-box" id="gift-box">
+        <div class="gift-box-base"></div><div class="gift-box-lid"></div><div class="gift-bow"></div><div class="gift-lock">♡</div>
+      </div>
+    </div>
+    <div class="gift-answer-area" id="gift-answer-area">
+      <input type="text" id="gift-answer" placeholder="Your answer..." autocomplete="off">
+      <button class="primary-btn" onclick="unlockGift()">UNLOCK THE GIFT</button>
+      <div class="gift-error" id="gift-error"></div>
+    </div>
   </div>
-  <div id="gift-reveal" class="gift-reveal"><button class="gift-reveal-close" onclick="closeGiftReveal()">CLOSE</button><div class="birthday-message"><span class="happy">Happy Birthday</span><span class="snowflake">My Sweet Snowflake</span><span>✧</span></div></div>
-  <div class="final-card"><div class="star">✧</div><h3>Happy Birthday.</h3><div class="persian"><p>تولدت مبارک قشنگ من.<br>نمی‌دونم چقدر تونستم چیزی که توی ذهنم بود رو بسازم، ولی دلم می‌خواست یه چیزی داشته باشی که فقط برای خودت باشه.<br><br>شاید نتونم همیشه همه‌چیز رو درست بگم، شاید بعضی وقتا بلد نباشم اون‌طوری که باید نشون بدم، ولی اینو بدون که بودنت برای من فرق داره.<br><br>امیدوارم امسال برات پر از اتفاقای خوب باشه، از اونایی که وقتی بهشون فکر می‌کنی ناخودآگاه لبخند بزنی.<br><br>مراقب خودت باش، چون تو برای من خیلی عزیزی.</p></div><div class="signature">Always, Liam.</div></div>
+  <div id="gift-reveal" class="gift-reveal">
+    <button class="gift-reveal-close" onclick="closeGiftReveal()">CLOSE</button>
+    <div class="birthday-message"><span class="happy">Happy Birthday</span><span class="snowflake">My Sweet Snowflake</span><span>✧</span></div>
+  </div>
+  <div class="final-card">
+    <div class="star">✧</div><h3>Happy Birthday.</h3>
+    <div class="persian">
+      <p>تولدت مبارک قشنگ من.<br>نمی‌دونم چقدر تونستم چیزی که توی ذهنم بود رو بسازم، ولی دلم می‌خواست یه چیزی داشته باشی که فقط برای خودت باشه.<br><br>شاید نتونم همیشه همه‌چیز رو درست بگم، شاید بعضی وقتا بلد نباشم اون‌طوری که باید نشون بدم، ولی اینو بدون که بودنت برای من فرق داره.<br><br>امیدوارم امسال برات پر از اتفاقای خوب باشه، از اونایی که وقتی بهشون فکر می‌کنی ناخودآگاه لبخند بزنی.<br><br>مراقب خودت باش، چون تو برای من خیلی عزیزی.</p>
+    </div>
+    <div class="signature">Always, Liam.</div>
+  </div>
 </section>
 
 <section id="playlist" class="room hidden">
-  <button class="back-btn" onclick="goHome()">← BACK TO HOME</button><div class="room-heading"><div class="eyebrow">ROOM 05</div><h2>The Birthday Cake</h2><p>A little birthday moment, made just for you.</p></div>
-  <div class="cake-stage" id="cake-stage"><div class="cake-label">A WISH JUST FOR YOU</div><h3 class="cake-title">Make This Moment Yours</h3><p class="cake-description" id="cake-description">Five little candles, five little wishes.<br>Get ready...</p><div class="cake-countdown" id="cake-countdown">5</div>
-    <div class="cake-scene"><div class="cake-plate"></div><div class="cake-bottom"></div><div class="cake-top"></div><div class="cake-decoration">✧ · ✧ · ✧</div>
-      <div class="candles" id="candles"><div class="candle" data-candle="0" onclick="extinguishCandle(0)"><span class="flame"></span></div><div class="candle" data-candle="1" onclick="extinguishCandle(1)"><span class="flame"></span></div><div class="candle" data-candle="2" onclick="extinguishCandle(2)"><span class="flame"></span></div><div class="candle" data-candle="3" onclick="extinguishCandle(3)"><span class="flame"></span></div><div class="candle" data-candle="4" onclick="extinguishCandle(4)"><span class="flame"></span></div></div>
+  <button class="back-btn" onclick="goHome()">← BACK TO HOME</button>
+  <div class="room-heading"><div class="eyebrow">ROOM 05</div><h2>The Birthday Cake</h2><p>A little birthday moment, made just for you.</p></div>
+  <div class="cake-stage" id="cake-stage">
+    <div class="cake-label">A WISH JUST FOR YOU</div>
+    <h3 class="cake-title">Make This Moment Yours</h3>
+    <p class="cake-description" id="cake-description">Five little candles, five little wishes.<br>Get ready...</p>
+    <div class="cake-countdown" id="cake-countdown">5</div>
+    <div class="cake-scene">
+      <div class="cake-plate"></div><div class="cake-bottom"></div><div class="cake-top"></div><div class="cake-decoration">✧ · ✧ · ✧</div>
+      <div class="candles" id="candles">
+        <div class="candle" data-candle="0" onclick="extinguishCandle(0)"><span class="flame"></span></div>
+        <div class="candle" data-candle="1" onclick="extinguishCandle(1)"><span class="flame"></span></div>
+        <div class="candle" data-candle="2" onclick="extinguishCandle(2)"><span class="flame"></span></div>
+        <div class="candle" data-candle="3" onclick="extinguishCandle(3)"><span class="flame"></span></div>
+        <div class="candle" data-candle="4" onclick="extinguishCandle(4)"><span class="flame"></span></div>
+      </div>
     </div>
-    <p class="cake-instruction" id="cake-instruction">When the countdown ends, tap each candle to put it out.</p><div class="cake-progress" id="cake-progress">5 CANDLES STILL GLOWING</div>
-    <div class="wish-panel cake-hidden" id="wish-panel"><div class="wish-star">✧</div><h3>MAKE A WISH</h3><p>Close your eyes for a moment.<br>Think of something your heart truly wishes for.<br>This little moment is all yours.</p><button class="primary-btn" onclick="makeWish()">I MADE A WISH ✧</button></div>
-    <div class="wish-final cake-hidden" id="wish-final"><h3>Happy Birthday, My Sweet Snowflake.</h3><p>I hope this new chapter of your life brings you everything your heart has been waiting for.</p></div>
+    <p class="cake-instruction" id="cake-instruction">When the countdown ends, tap each candle to put it out.</p>
+    <div class="cake-progress" id="cake-progress">5 CANDLES STILL GLOWING</div>
+    <div class="wish-panel cake-hidden" id="wish-panel">
+      <div class="wish-star">✧</div><h3>MAKE A WISH</h3>
+      <p>Close your eyes for a moment.<br>Think of something your heart truly wishes for.<br>This little moment is all yours.</p>
+      <button class="primary-btn" onclick="makeWish()">I MADE A WISH ✧</button>
+    </div>
+    <div class="wish-final cake-hidden" id="wish-final">
+      <h3>Happy Birthday, My Sweet Snowflake.</h3>
+      <p>I hope this new chapter of your life brings you everything your heart has been waiting for.</p>
+    </div>
   </div>
 </section>
 
 <section id="reasons" class="room hidden">
-  <button class="back-btn" onclick="goHome()">← BACK TO HOME</button><div class="room-heading"><div class="eyebrow">ROOM 06</div><h2>The Reasons</h2><p>A hundred little things about you.</p></div>
+  <button class="back-btn" onclick="goHome()">← BACK TO HOME</button>
+  <div class="room-heading"><div class="eyebrow">ROOM 06</div><h2>The Reasons</h2><p>A hundred little things about you.</p></div>
   <div id="reasons-game">
     <p class="reasons-intro">One hundred little reasons.<br>One person who means so much.</p>
     <div class="reasons-counter"><span id="reasons-count">0</span> / 100<p>REASONS DISCOVERED</p></div>
@@ -220,44 +453,86 @@ button{font:inherit;cursor:pointer}.hidden{display:none!important}
   </div>
 </section>
 
-<section id="moments" class="room hidden"><button class="back-btn" onclick="goHome()">← BACK TO HOME</button><div class="room-heading"><div class="eyebrow">ROOM 07</div><h2>The Moments</h2><p>Some things deserve their own place.</p></div><div class="empty-room-space"><div><span>✧</span><p>THIS LITTLE SPACE IS WAITING FOR SOMETHING</p></div></div></section>
-<section id="surprises" class="room hidden"><button class="back-btn" onclick="goHome()">← BACK TO HOME</button><div class="room-heading"><div class="eyebrow">ROOM 08</div><h2>The Surprises</h2><p>Something you haven't seen yet.</p></div><div class="empty-room-space"><div><span>✉</span><p>THIS LITTLE SPACE IS WAITING FOR SOMETHING</p></div></div></section>
+<section id="moments" class="room hidden">
+  <button class="back-btn" onclick="goHome()">← BACK TO HOME</button>
+  <div class="room-heading"><div class="eyebrow">ROOM 07</div><h2>The Moments</h2><p>Some things deserve their own place.</p></div>
+  <div class="empty-room-space"><div><span>✧</span><p>THIS LITTLE SPACE IS WAITING FOR SOMETHING</p></div></div>
+</section>
+
+<section id="surprises" class="room hidden">
+  <button class="back-btn" onclick="goHome()">← BACK TO HOME</button>
+  <div class="room-heading"><div class="eyebrow">ROOM 08</div><h2>The Surprises</h2><p>Something you haven't seen yet.</p></div>
+  <div class="empty-room-space"><div><span>✉</span><p>THIS LITTLE SPACE IS WAITING FOR SOMETHING</p></div></div>
+</section>
+
 <footer class="footer">MADE FOR ONE PERSON · 27</footer>
 </main>
 
-<script> 
-  /* LOGIN */
+<script>
+
+/* LOGIN */
 function enterSite(){
   const password=document.getElementById("password").value.trim();
   const error=document.getElementById("error");
+
   if(password==="27/7/2026"){
     error.textContent="";
     document.getElementById("login").classList.add("hidden");
     document.getElementById("website").classList.remove("hidden");
+
     const welcome=document.getElementById("welcome-screen");
     welcome.classList.remove("hidden");
-    setTimeout(()=>{welcome.classList.add("leaving");setTimeout(()=>{welcome.classList.add("hidden");welcome.classList.remove("leaving")},900)},3500);
-  }else{error.textContent="That's not the right password."}
+
+    setTimeout(()=>{
+      welcome.classList.add("leaving");
+      setTimeout(()=>{
+        welcome.classList.add("hidden");
+        welcome.classList.remove("leaving");
+      },900);
+    },3500);
+
+  }else{
+    error.textContent="That's not the right password.";
+    document.getElementById("password").focus();
+  }
 }
+
 document.getElementById("login-button").addEventListener("click",enterSite);
-document.getElementById("password").addEventListener("keydown",e=>{if(e.key==="Enter")enterSite()});
+document.getElementById("password").addEventListener("keydown",e=>{
+  if(e.key==="Enter")enterSite();
+});
+window.enterSite=enterSite;
+
 
 /* NAVIGATION */
 const roomIds=["memories","unsaid","little","final","playlist","reasons","moments","surprises"];
 let puzzleStarted=false,cakeStarted=false;
+
 function openRoom(room){
   document.getElementById("home").classList.add("hidden");
   roomIds.forEach(id=>document.getElementById(id).classList.add("hidden"));
   document.getElementById(room).classList.remove("hidden");
-  if(room==="little"&&!puzzleStarted){shufflePuzzle();puzzleStarted=true}
-  if(room==="playlist"&&!cakeStarted){startCakeCountdown();cakeStarted=true}
+
+  if(room==="little"&&!puzzleStarted){
+    shufflePuzzle();
+    puzzleStarted=true;
+  }
+
+  if(room==="playlist"&&!cakeStarted){
+    startCakeCountdown();
+    cakeStarted=true;
+  }
+
   window.scrollTo({top:0,behavior:"smooth"});
 }
+
 function goHome(){
   roomIds.forEach(id=>document.getElementById(id).classList.add("hidden"));
   document.getElementById("home").classList.remove("hidden");
-  closeLetter();window.scrollTo({top:0,behavior:"smooth"});
+  closeLetter();
+  window.scrollTo({top:0,behavior:"smooth"});
 }
+
 
 /* LETTERS */
 const letters=[
@@ -266,96 +541,180 @@ const letters=[
 شاید خیلی وقتا از کنار حرفا ساده رد بشم یا نتونم درست توضیح بدم توی دلم چی می‌گذره.
 اما تو از اون آدمایی هستی که حضورشون واقعاً برام مهمه.
 حتی بیشتر از چیزی که احتمالاً نشون میدم.`},
+
 {title:"When I think of you",text:`بعضی وقتا وسط شلوغ‌ترین روزم یهو یاد تو می‌افتم.
 یه حرفت، یه رفتارت، یه چیزی که شاید خودت حتی یادت نباشه.
 بعد می‌بینم چقدر راحت می‌تونی حالمو عوض کنی.
 نمی‌دونم چطوری، ولی توی ذهن من همیشه یه جای مخصوص داری.`},
+
 {title:"A little confession",text:`راستش من همیشه اون‌قدری که توی دلم می‌گذره رو نشون نمی‌دم.
 گاهی حتی خودمم نمی‌دونم چطوری باید بیانش کنم.
 ولی اگه یه چیزی رو بخوام مطمئن بهت بگم، اینه که تو برام معمولی نیستی.
 من تو رو با همه‌ی اخلاقای خاصت دوست دارم؛ حتی اون وقتایی که یکم لجباز و سرد میشی.`},
+
 {title:"Just because",text:`این نامه دلیل خاصی نداره.
 فقط دلم خواست یه جا نوشته باشم که چقدر از بودنت خوشحالم.
 از صدات، از حرف زدنت، از اون چیزای کوچیکی که شاید خودت بهشون توجه نکنی.
 امیدوارم همیشه یه دلیل برای خوشحال بودن داشته باشی.
 و امیدوارم بدونی که یکی اینجا هست که واقعاً برات ارزش قائله.`}
 ];
+
 let letterTimer=null;
+
 function openLetter(index,envelope){
   const content=document.getElementById("letter-content");
   if(letterTimer)clearTimeout(letterTimer);
+
   document.querySelectorAll(".envelope").forEach(item=>item.classList.remove("opening"));
   envelope.classList.add("opening");
+
   document.getElementById("letter-title").textContent=letters[index].title;
   document.getElementById("letter-text").textContent=letters[index].text;
+
   content.classList.add("hidden");
-  letterTimer=setTimeout(()=>{content.classList.remove("hidden");content.scrollIntoView({behavior:"smooth",block:"center"})},450);
+
+  letterTimer=setTimeout(()=>{
+    content.classList.remove("hidden");
+    content.scrollIntoView({behavior:"smooth",block:"center"});
+  },450);
 }
+
 function closeLetter(){
   const content=document.getElementById("letter-content");
   if(!content)return;
+
   content.classList.add("hidden");
   document.querySelectorAll(".envelope").forEach(item=>item.classList.remove("opening"));
+
   if(letterTimer)clearTimeout(letterTimer);
 }
+
 
 /* PUZZLE */
 let puzzleTiles=[],moves=0,selectedTile=null;
 const puzzleImage="./file_000000009ed48246bce90797ba59e558.webp";
+
 function renderPuzzle(){
-  const puzzle=document.getElementById("puzzle");puzzle.innerHTML="";
+  const puzzle=document.getElementById("puzzle");
+  puzzle.innerHTML="";
+
   puzzleTiles.forEach((piece,index)=>{
-    const tile=document.createElement("button");tile.type="button";tile.className="tile";
+    const tile=document.createElement("button");
+    tile.type="button";
+    tile.className="tile";
+
     const row=Math.floor(piece/3),col=piece%3;
     tile.style.backgroundImage=`url("${puzzleImage}")`;
     tile.style.backgroundPosition=`${col*50}% ${row*50}%`;
+
     if(selectedTile===index)tile.classList.add("selected");
-    tile.addEventListener("click",()=>selectTile(index));puzzle.appendChild(tile);
+
+    tile.addEventListener("click",()=>selectTile(index));
+    puzzle.appendChild(tile);
   });
+
   document.getElementById("moves").textContent=moves;
 }
+
 function selectTile(index){
-  if(selectedTile===null){selectedTile=index;renderPuzzle();return}
-  if(selectedTile===index){selectedTile=null;renderPuzzle();return}
+  if(selectedTile===null){
+    selectedTile=index;
+    renderPuzzle();
+    return;
+  }
+
+  if(selectedTile===index){
+    selectedTile=null;
+    renderPuzzle();
+    return;
+  }
+
   [puzzleTiles[selectedTile],puzzleTiles[index]]=[puzzleTiles[index],puzzleTiles[selectedTile]];
-  selectedTile=null;moves++;renderPuzzle();checkWin();
+  selectedTile=null;
+  moves++;
+  renderPuzzle();
+  checkWin();
 }
+
 function shufflePuzzle(){
   puzzleTiles=[0,1,2,3,4,5,6,7,8];
-  for(let i=puzzleTiles.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[puzzleTiles[i],puzzleTiles[j]]=[puzzleTiles[j],puzzleTiles[i]]}
-  moves=0;selectedTile=null;document.getElementById("win-message").classList.add("hidden");renderPuzzle();
+
+  for(let i=puzzleTiles.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [puzzleTiles[i],puzzleTiles[j]]=[puzzleTiles[j],puzzleTiles[i]];
+  }
+
+  moves=0;
+  selectedTile=null;
+  document.getElementById("win-message").classList.add("hidden");
+  renderPuzzle();
 }
-function checkWin(){if(puzzleTiles.every((piece,index)=>piece===index))document.getElementById("win-message").classList.remove("hidden")}
+
+function checkWin(){
+  if(puzzleTiles.every((piece,index)=>piece===index)){
+    document.getElementById("win-message").classList.remove("hidden");
+  }
+}
+
 
 /* FINAL GIFT */
 let giftUnlocked=false,giftRevealTimer=null;
+
 function unlockGift(){
   if(giftUnlocked)return;
+
   const answer=document.getElementById("gift-answer").value.trim().toLowerCase();
   const error=document.getElementById("gift-error");
+
   if(answer==="nutella"){
-    giftUnlocked=true;error.textContent="";
+    giftUnlocked=true;
+    error.textContent="";
     document.getElementById("gift-box").classList.add("opened");
-    const area=document.getElementById("gift-answer-area");area.style.opacity="0";
-    setTimeout(()=>{area.classList.add("hidden");startGiftReveal()},800);
-  }else{error.textContent="Not quite... try again.";document.getElementById("gift-answer").value=""}
+
+    const area=document.getElementById("gift-answer-area");
+    area.style.opacity="0";
+
+    setTimeout(()=>{
+      area.classList.add("hidden");
+      startGiftReveal();
+    },800);
+
+  }else{
+    error.textContent="Not quite... try again.";
+    document.getElementById("gift-answer").value="";
+  }
 }
-document.getElementById("gift-answer").addEventListener("keydown",e=>{if(e.key==="Enter")unlockGift()});
+
+document.getElementById("gift-answer").addEventListener("keydown",e=>{
+  if(e.key==="Enter")unlockGift();
+});
+
 function startGiftReveal(){
   const reveal=document.getElementById("gift-reveal");
   reveal.classList.add("active");
-  giftRevealTimer=setTimeout(()=>reveal.classList.add("show-message"),900);
+
+  giftRevealTimer=setTimeout(()=>{
+    reveal.classList.add("show-message");
+  },900);
 }
+
 function closeGiftReveal(){
   const reveal=document.getElementById("gift-reveal");
   reveal.classList.remove("active","show-message");
+
   if(giftRevealTimer)clearTimeout(giftRevealTimer);
 }
 
+
 /* BIRTHDAY CAKE */
-  let countdownInterval=null,countdownValue=5,candlesOut=[false,false,false,false,false],wishMade=false;
+let countdownInterval=null,countdownValue=5;
+let candlesOut=[false,false,false,false,false],wishMade=false;
+
 function startCakeCountdown(){
-  countdownValue=5;candlesOut=[false,false,false,false,false];wishMade=false;
+  countdownValue=5;
+  candlesOut=[false,false,false,false,false];
+  wishMade=false;
+
   document.querySelectorAll(".candle").forEach(c=>c.classList.remove("out"));
   document.getElementById("cake-countdown").textContent="5";
   document.getElementById("cake-description").innerHTML="Five little candles, five little wishes.<br>Get ready...";
@@ -363,77 +722,199 @@ function startCakeCountdown(){
   document.getElementById("cake-progress").textContent="5 CANDLES STILL GLOWING";
   document.getElementById("wish-panel").classList.add("cake-hidden");
   document.getElementById("wish-final").classList.add("cake-hidden");
+
   if(countdownInterval)clearInterval(countdownInterval);
+
   countdownInterval=setInterval(()=>{
-    countdownValue--;document.getElementById("cake-countdown").textContent=countdownValue>0?countdownValue:"✧";
-    if(countdownValue<=0){clearInterval(countdownInterval);document.getElementById("cake-description").textContent="The candles are waiting for you.";document.getElementById("cake-instruction").textContent="Tap each of the five candles to gently blow it out."}
+    countdownValue--;
+    document.getElementById("cake-countdown").textContent=countdownValue>0?countdownValue:"✧";
+
+    if(countdownValue<=0){
+      clearInterval(countdownInterval);
+      document.getElementById("cake-description").textContent="The candles are waiting for you.";
+      document.getElementById("cake-instruction").textContent="Tap each of the five candles to gently blow it out.";
+    }
   },1000);
 }
+
 function extinguishCandle(index){
   if(countdownValue>0||candlesOut[index]||wishMade)return;
-  candlesOut[index]=true;document.querySelector(`.candle[data-candle="${index}"]`).classList.add("out");
+
+  candlesOut[index]=true;
+  document.querySelector(`.candle[data-candle="${index}"]`).classList.add("out");
+
   const remaining=candlesOut.filter(done=>!done).length;
+
   document.getElementById("cake-progress").textContent=remaining===0?"ALL FIVE CANDLES ARE OUT":remaining+" CANDLES STILL GLOWING";
-  if(remaining===0){document.getElementById("cake-instruction").textContent="You did it. Now there's one more little thing...";document.getElementById("cake-description").textContent="A moment just for you.";setTimeout(()=>{document.getElementById("wish-panel").classList.remove("cake-hidden");document.getElementById("wish-panel").scrollIntoView({behavior:"smooth",block:"center"})},700)}
+
+  if(remaining===0){
+    document.getElementById("cake-instruction").textContent="You did it. Now there's one more little thing...";
+    document.getElementById("cake-description").textContent="A moment just for you.";
+
+    setTimeout(()=>{
+      document.getElementById("wish-panel").classList.remove("cake-hidden");
+      document.getElementById("wish-panel").scrollIntoView({behavior:"smooth",block:"center"});
+    },700);
+  }
 }
+
 function makeWish(){
-  if(wishMade)return;wishMade=true;
+  if(wishMade)return;
+  wishMade=true;
+
   document.getElementById("wish-panel").classList.add("cake-hidden");
   document.getElementById("wish-final").classList.remove("cake-hidden");
   document.getElementById("cake-description").textContent="May every little wish find its way to you.";
   document.getElementById("cake-instruction").textContent="A little birthday wish, from me to you.";
   document.getElementById("cake-progress").textContent="YOUR WISH IS OUT THERE ✧";
+
   document.getElementById("wish-final").scrollIntoView({behavior:"smooth",block:"center"});
 }
 
-/* ROOM 06 - 100 REASONS */
+
+/* ROOM 06 - EXACTLY 100 REASONS */
 const reasonsList=[
-"Your beautiful voice.","The way you make me smile.","Your little attitude.","Your independence.","The way you think.",
-"Your beautiful heart.","Your cold but lovely nature.","The way you say my name.","Your random messages.","Your unexpected kindness.",
-"The way you make ordinary days special.","Your honesty.","Your confidence.","The way you laugh.","Your unique personality.",
-"The little details about you.","Your strength.","The way you never give up.","Your beautiful mind.","The way you make me feel understood.",
-"Your silly moments.","Your quiet moments.","The way you care.","Your stubbornness.","Your lovely voice messages.",
-"The way you make me curious.","Your sense of humor.","The way you see the world.","Your little habits.","The way you are simply yourself.",
-"Your presence.","The comfort of talking to you.","Your beautiful eyes.","The way you surprise me.","Your special way of speaking.",
-"The things you don't even notice.","Your determination.","The way you stand up for yourself.","Your soft side.","Your strong personality.",
-"The way you make me miss you.","Your little reactions.","The way you make me laugh.","Your taste in music.","Your beautiful soul.",
-"The way you make time feel different.","Your unexpected sweetness.","The way you stay on my mind.","Your uniqueness.","Simply being you.",
-"The way you make me feel lucky.","Your little smiles.","Your lovely imperfections.","The way you can be so unpredictable.","Your voice at the end of a long day.",
-"The way you make me feel at home.","Your courage.","Your independence and strength.","The way you never pretend to be someone else.","Your little expressions.",
-"The way you make me think.","Your special energy.","The way you make silence comfortable.","Your kindness in little things.","The way you make me feel something real.",
-"Your beautiful personality.","The way you can be both strong and soft.","Your honesty, even when it's difficult.","The way you make memories unforgettable.","Your little surprises.",
-"The way you make me want to know more.","Your lovely way of being.","The way you turn moments into memories.","Your patience.","Your dreams.",
-"The way you keep being yourself.","Your thoughtful side.","The way you make me feel special.","Your beautiful voice when you talk about things you love.","The way you make distance feel smaller.",
-"Your little messages.","The way you brighten my day.","Your strong heart.","The way you are different from everyone else.","Your beautiful mind and thoughts.",
-"The way you make me feel calm.","Your little acts of affection.","The way you can make me smile without trying.","Your confidence in being yourself.","The way you make every conversation matter.",
-"Your lovely stubborn heart.","The way you make life feel warmer.","Your presence in my life.","The way you are impossible to replace.","Every little thing that makes you Yuram.",
-"Because nobody else is you.","And because I would still choose you."
-  "Because even your smallest details matter to me.",
+"Your beautiful voice.",
+"The way you make me smile.",
+"Your little attitude.",
+"Your independence.",
+"The way you think.",
+"Your beautiful heart.",
+"Your cold but lovely nature.",
+"The way you say my name.",
+"Your random messages.",
+"Your unexpected kindness.",
+"The way you make ordinary days special.",
+"Your honesty.",
+"Your confidence.",
+"The way you laugh.",
+"Your unique personality.",
+"The little details about you.",
+"Your strength.",
+"The way you never give up.",
+"Your beautiful mind.",
+"The way you make me feel understood.",
+"Your silly moments.",
+"Your quiet moments.",
+"The way you care.",
+"Your stubbornness.",
+"Your lovely voice messages.",
+"The way you make me curious.",
+"Your sense of humor.",
+"The way you see the world.",
+"Your little habits.",
+"The way you are simply yourself.",
+"Your presence.",
+"The comfort of talking to you.",
+"Your beautiful eyes.",
+"The way you surprise me.",
+"Your special way of speaking.",
+"The things you don't even notice.",
+"Your determination.",
+"The way you stand up for yourself.",
+"Your soft side.",
+"Your strong personality.",
+"The way you make me miss you.",
+"Your little reactions.",
+"The way you make me laugh.",
+"Your taste in music.",
+"Your beautiful soul.",
+"The way you make time feel different.",
+"Your unexpected sweetness.",
+"The way you stay on my mind.",
+"Your uniqueness.",
+"Simply being you.",
+"The way you make me feel lucky.",
+"Your little smiles.",
+"Your lovely imperfections.",
+"The way you can be so unpredictable.",
+"Your voice at the end of a long day.",
+"The way you make me feel at home.",
+"Your courage.",
+"Your independence and strength.",
+"The way you never pretend to be someone else.",
+"Your little expressions.",
+"The way you make me think.",
+"Your special energy.",
+"The way you make silence comfortable.",
+"Your kindness in little things.",
+"The way you make me feel something real.",
+"Your beautiful personality.",
+"The way you can be both strong and soft.",
+"Your honesty, even when it's difficult.",
+"The way you make memories unforgettable.",
+"Your little surprises.",
+"The way you make me want to know more.",
+"Your lovely way of being.",
+"The way you turn moments into memories.",
+"Your patience.",
+"Your dreams.",
+"The way you keep being yourself.",
+"Your thoughtful side.",
+"The way you make me feel special.",
+"Your beautiful voice when you talk about things you love.",
+"The way you make distance feel smaller.",
+"Your little messages.",
+"The way you brighten my day.",
+"Your strong heart.",
+"The way you are different from everyone else.",
+"Your beautiful mind and thoughts.",
+"The way you make me feel calm.",
+"Your little acts of affection.",
+"The way you can make me smile without trying.",
+"Your confidence in being yourself.",
+"The way you make every conversation matter.",
+"Your lovely stubborn heart.",
+"The way you make life feel warmer.",
+"Your presence in my life.",
+"The way you are impossible to replace.",
+"Every little thing that makes you Yuram.",
+"Because nobody else is you.",
+"And because I would still choose you.",
+"Because even your smallest details matter to me.",
 "Because you make being yourself look special.",
 "Because out of all the people, you're my favorite person."
 ];
+
 const openedReasons=new Set();
+
 function buildReasons(){
   const grid=document.getElementById("heart-grid");
   if(grid.children.length)return;
+
   reasonsList.forEach((reason,index)=>{
     const button=document.createElement("button");
-    button.type="button";button.className="reason-heart-button";
+    button.type="button";
+    button.className="reason-heart-button";
     button.innerHTML=`<span>♡</span><small>${String(index+1).padStart(2,"0")}</small>`;
+
     button.addEventListener("click",()=>revealReason(index,button));
     grid.appendChild(button);
   });
 }
+
 function revealReason(index,button){
-  openedReasons.add(index);button.classList.add("opened");button.querySelector("span").textContent="♥";
+  openedReasons.add(index);
+  button.classList.add("opened");
+  button.querySelector("span").textContent="♥";
+
   const display=document.getElementById("reason-display");
-  display.classList.remove("reason-pop");void display.offsetWidth;display.classList.add("reason-pop");
+  display.classList.remove("reason-pop");
+  void display.offsetWidth;
+  display.classList.add("reason-pop");
+
   display.innerHTML=`<span class="reason-heart">♥</span><small>REASON NO. ${String(index+1).padStart(2,"0")}</small><p>${reasonsList[index]}</p>`;
+
   document.getElementById("reasons-count").textContent=openedReasons.size;
   document.getElementById("reasons-progress-fill").style.width=openedReasons.size+"%";
-  if(openedReasons.size===100){document.getElementById("reasons-finale").classList.remove("hidden");}
+
+  if(openedReasons.size===100){
+    document.getElementById("reasons-finale").classList.remove("hidden");
+  }
 }
+
 buildReasons();
+
 </script>
 </body>
-</html>
+  </html>
