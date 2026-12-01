@@ -466,7 +466,7 @@ document.getElementById("password").addEventListener("keydown",event=>{
 const roomIds=["memories","unsaid","little","final","playlist","reasons"];
 let puzzleStarted=false,cakeStarted=false;
 
-function openRoom(room){
+function openRoom(room) {
   if(!roomIds.includes(room))return;
 
   document.getElementById("home").classList.add("hidden");
@@ -486,7 +486,7 @@ function openRoom(room){
   window.scrollTo({top:0,behavior:"smooth"});
 }
 
-function goHome(){
+function goHome() {
   roomIds.forEach(id=>document.getElementById(id).classList.add("hidden"));
   document.getElementById("home").classList.remove("hidden");
   closeLetter();
