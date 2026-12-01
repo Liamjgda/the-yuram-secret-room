@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -138,7 +139,6 @@ button{font:inherit;cursor:pointer}
 .wish-final h3{font-size:clamp(27px,7vw,40px);color:#f3d7e5}
 .cake-hidden{display:none!important}
 
-.empty-room-space{min-height:280px;max-width:700px;margin:auto;border:1px dashed #493541;background:#171219;display:flex;align-items:center;justify-content:center;text-align:center;padding:30px}
 .footer{text-align:center;color:#6c5c69;font-size:9px;letter-spacing:3px;margin-top:75px}
 
 #reasons-game{max-width:700px;margin:auto;padding:10px 0 45px}
@@ -162,31 +162,13 @@ button{font:inherit;cursor:pointer}
 .final-reason-message{font:clamp(25px,6vw,38px)/1.5 "Cormorant Garamond",serif}
 #reasons-finale>span{display:block;color:var(--pink);font-size:9px;letter-spacing:4px;margin-top:20px}
 
-/* NEW ANIMATIONS */
-@keyframes softRise{
-  from{opacity:0;transform:translateY(22px)}
-  to{opacity:1;transform:translateY(0)}
-}
-@keyframes softZoom{
-  from{opacity:0;transform:scale(.94)}
-  to{opacity:1;transform:scale(1)}
-}
-@keyframes gentleGlow{
-  0%,100%{box-shadow:0 0 0 rgba(197,139,159,0)}
-  50%{box-shadow:0 0 22px rgba(197,139,159,.15)}
-}
-@keyframes heartBeat{
-  0%,100%{transform:scale(1)}
-  50%{transform:scale(1.13)}
-}
-@keyframes sparkle{
-  0%,100%{opacity:.55;transform:rotate(0deg) scale(1)}
-  50%{opacity:1;transform:rotate(12deg) scale(1.12)}
-}
-@keyframes candleGlow{
-  from{filter:drop-shadow(0 0 3px #f5c68a)}
-  to{filter:drop-shadow(0 0 10px #f5c68a)}
-}
+/* ANIMATIONS */
+@keyframes softRise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+@keyframes softZoom{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:scale(1)}}
+@keyframes gentleGlow{0%,100%{box-shadow:0 0 0 rgba(197,139,159,0)}50%{box-shadow:0 0 22px rgba(197,139,159,.15)}}
+@keyframes heartBeat{0%,100%{transform:scale(1)}50%{transform:scale(1.13)}}
+@keyframes sparkle{0%,100%{opacity:.55;transform:rotate(0deg) scale(1)}50%{opacity:1;transform:rotate(12deg) scale(1.12)}}
+@keyframes candleGlow{from{filter:drop-shadow(0 0 3px #f5c68a)}to{filter:drop-shadow(0 0 10px #f5c68a)}}
 
 .room-heading{animation:softRise .8s ease both}
 .room-heading .eyebrow{animation:sparkle 3s ease-in-out infinite}
@@ -196,8 +178,6 @@ button{font:inherit;cursor:pointer}
 .room-card:nth-child(4){animation-delay:.24s}
 .room-card:nth-child(5){animation-delay:.32s}
 .room-card:nth-child(6){animation-delay:.4s}
-.room-card:nth-child(7){animation-delay:.48s}
-.room-card:nth-child(8){animation-delay:.56s}
 .room-card:after{animation:sparkle 3s ease-in-out infinite}
 
 .polaroid{animation:softZoom .8s ease both;transition:transform .35s,box-shadow .35s}
@@ -242,10 +222,6 @@ button{font:inherit;cursor:pointer}
 .wish-panel,.wish-final{animation:softZoom .7s ease both}
 .wish-star{color:var(--pink);font-size:28px;animation:sparkle 2s infinite}
 
-.empty-room-space{animation:softZoom .9s ease both}
-.empty-room-space span{display:block;color:var(--pink);font-size:35px;margin-bottom:20px;animation:float 3s infinite}
-.empty-room-space p{font-size:10px;letter-spacing:2px;color:var(--silver);line-height:2}
-
 .reason-heart-button{animation:softZoom .45s ease both}
 .reason-heart-button:hover{transform:translateY(-4px);border-color:var(--pink);background:#30202d}
 .reason-heart-button.opened span{animation:heartBeat .5s ease}
@@ -262,12 +238,7 @@ button{font:inherit;cursor:pointer}
 .room-card:active,.envelope:active,.reason-heart-button:active{transform:scale(.97)}
 
 @media(prefers-reduced-motion:reduce){
-  *,*::before,*::after{
-    animation-duration:.01ms!important;
-    animation-iteration-count:1!important;
-    scroll-behavior:auto!important;
-    transition-duration:.01ms!important;
-  }
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}
 }
 
 @media(max-width:520px){
@@ -294,7 +265,7 @@ button{font:inherit;cursor:pointer}
     <h1>Yuram's Secret Room</h1>
     <p>Some things are only meant for you.</p>
     <input type="password" id="password" placeholder="Enter the password" autocomplete="off">
-    <button class="primary-btn" id="login-button">OPEN THE DOOR</button>
+    <button class="primary-btn" id="login-button" type="button">OPEN THE DOOR</button>
     <div id="error"></div>
   </div>
 </section>
@@ -328,8 +299,6 @@ button{font:inherit;cursor:pointer}
     <button class="room-card" onclick="openRoom('final')"><span class="room-number">04</span><h2>THE FINAL GIFT</h2><p>One last thing, just for you.</p></button>
     <button class="room-card" onclick="openRoom('playlist')"><span class="room-number">05</span><h2>THE BIRTHDAY CAKE</h2><p>Make a wish, my sweet snowflake.</p></button>
     <button class="room-card" onclick="openRoom('reasons')"><span class="room-number">06</span><h2>THE REASONS</h2><p>One hundred little reasons.</p></button>
-    <button class="room-card" onclick="openRoom('moments')"><span class="room-number">07</span><h2>THE MOMENTS</h2><p>Some things deserve their own place.</p></button>
-    <button class="room-card" onclick="openRoom('surprises')"><span class="room-number">08</span><h2>THE SURPRISES</h2><p>Something you haven't seen yet.</p></button>
   </div>
 </section>
 
@@ -453,76 +422,53 @@ button{font:inherit;cursor:pointer}
   </div>
 </section>
 
-<section id="moments" class="room hidden">
-  <button class="back-btn" onclick="goHome()">← BACK TO HOME</button>
-  <div class="room-heading"><div class="eyebrow">ROOM 07</div><h2>The Moments</h2><p>Some things deserve their own place.</p></div>
-  <div class="empty-room-space"><div><span>✧</span><p>THIS LITTLE SPACE IS WAITING FOR SOMETHING</p></div></div>
-</section>
-
-<section id="surprises" class="room hidden">
-  <button class="back-btn" onclick="goHome()">← BACK TO HOME</button>
-  <div class="room-heading"><div class="eyebrow">ROOM 08</div><h2>The Surprises</h2><p>Something you haven't seen yet.</p></div>
-  <div class="empty-room-space"><div><span>✉</span><p>THIS LITTLE SPACE IS WAITING FOR SOMETHING</p></div></div>
-</section>
-
 <footer class="footer">MADE FOR ONE PERSON · 27</footer>
 </main>
 
 <script>
-
 /* LOGIN */
 function enterSite(){
-  document.addEventListener("DOMContentLoaded", function () {
+  const passwordInput=document.getElementById("password");
+  const error=document.getElementById("error");
+  const login=document.getElementById("login");
+  const website=document.getElementById("website");
+  const welcome=document.getElementById("welcome-screen");
 
-  const loginButton = document.getElementById("login-button");
-  const passwordInput = document.getElementById("password");
-  const error = document.getElementById("error");
+  if(passwordInput.value.trim()==="27/7/2026"){
+    error.textContent="";
+    login.classList.add("hidden");
+    website.classList.remove("hidden");
 
-  function enterSite() {
-    const password = passwordInput.value.trim();
+    welcome.classList.remove("hidden");
+    welcome.classList.remove("leaving");
 
-    if (password === "27/7/2026") {
+    setTimeout(()=>{
+      welcome.classList.add("leaving");
 
-      error.textContent = "";
+      setTimeout(()=>{
+        welcome.classList.add("hidden");
+        welcome.classList.remove("leaving");
+      },900);
+    },3500);
 
-      document.getElementById("login").classList.add("hidden");
-      document.getElementById("website").classList.remove("hidden");
-
-      const welcome = document.getElementById("welcome-screen");
-
-      welcome.classList.remove("hidden");
-
-      setTimeout(() => {
-        welcome.classList.add("leaving");
-
-        setTimeout(() => {
-          welcome.classList.add("hidden");
-          welcome.classList.remove("leaving");
-        }, 900);
-
-      }, 3500);
-
-    } else {
-      error.textContent = "That's not the right password.";
-    }
+  }else{
+    error.textContent="That's not the right password.";
   }
+}
 
-  loginButton.addEventListener("click", enterSite);
-
-  passwordInput.addEventListener("keydown", function(event) {
-    if (event.key === "Enter") {
-      enterSite();
-    }
-  });
-
+document.getElementById("login-button").addEventListener("click",enterSite);
+document.getElementById("password").addEventListener("keydown",event=>{
+  if(event.key==="Enter")enterSite();
 });
 
 
 /* NAVIGATION */
-const roomIds=["memories","unsaid","little","final","playlist","reasons","moments","surprises"];
+const roomIds=["memories","unsaid","little","final","playlist","reasons"];
 let puzzleStarted=false,cakeStarted=false;
 
 function openRoom(room){
+  if(!roomIds.includes(room))return;
+
   document.getElementById("home").classList.add("hidden");
   roomIds.forEach(id=>document.getElementById(id).classList.add("hidden"));
   document.getElementById(room).classList.remove("hidden");
@@ -699,8 +645,8 @@ function unlockGift(){
   }
 }
 
-document.getElementById("gift-answer").addEventListener("keydown",e=>{
-  if(e.key==="Enter")unlockGift();
+document.getElementById("gift-answer").addEventListener("keydown",event=>{
+  if(event.key==="Enter")unlockGift();
 });
 
 function startGiftReveal(){
@@ -928,86 +874,6 @@ function revealReason(index,button){
 }
 
 buildReasons();
-
 </script>
 </body>
-  </html>
-  
-<script>
-document.addEventListener("DOMContentLoaded", function () {
-
-  /* حذف اتاق‌های ۷ و ۸ */
-  const roomCards = document.querySelectorAll(".room-card");
-
-  roomCards.forEach(function(card) {
-    const text = card.innerText.toLowerCase();
-
-    if (
-      text.includes("the moments") ||
-      text.includes("the surprises")
-    ) {
-      card.remove();
-    }
-  });
-
-  /* مخفی کردن خود بخش‌های اتاق ۷ و ۸ */
-  document.querySelectorAll(".room").forEach(function(room) {
-    const text = room.innerText.toLowerCase();
-
-    if (
-      text.includes("the moments") ||
-      text.includes("the surprises")
-    ) {
-      room.remove();
-    }
-  });
-
-  /* اصلاح ورود */
-  const login = document.getElementById("login");
-  const website = document.getElementById("website");
-  const welcome = document.getElementById("welcome-screen");
-  const password = document.getElementById("password");
-  const button = document.getElementById("login-button");
-  const error = document.getElementById("error");
-
-  function openWebsite() {
-    if (password.value.trim() === "27/7/2026") {
-
-      error.textContent = "";
-      login.classList.add("hidden");
-      website.classList.remove("hidden");
-
-      if (welcome) {
-        welcome.classList.remove("hidden");
-        welcome.classList.remove("leaving");
-
-        setTimeout(function() {
-          welcome.classList.add("leaving");
-
-          setTimeout(function() {
-            welcome.classList.add("hidden");
-            welcome.classList.remove("leaving");
-          }, 900);
-
-        }, 3500);
-      }
-
-    } else {
-      error.textContent = "That's not the right password.";
-    }
-  }
-
-  if (button) {
-    button.addEventListener("click", openWebsite);
-  }
-
-  if (password) {
-    password.addEventListener("keydown", function(event) {
-      if (event.key === "Enter") {
-        openWebsite();
-      }
-    });
-  }
-
-});
-</script>
+</html>
