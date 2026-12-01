@@ -932,3 +932,82 @@ buildReasons();
 </script>
 </body>
   </html>
+  
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+  /* حذف اتاق‌های ۷ و ۸ */
+  const roomCards = document.querySelectorAll(".room-card");
+
+  roomCards.forEach(function(card) {
+    const text = card.innerText.toLowerCase();
+
+    if (
+      text.includes("the moments") ||
+      text.includes("the surprises")
+    ) {
+      card.remove();
+    }
+  });
+
+  /* مخفی کردن خود بخش‌های اتاق ۷ و ۸ */
+  document.querySelectorAll(".room").forEach(function(room) {
+    const text = room.innerText.toLowerCase();
+
+    if (
+      text.includes("the moments") ||
+      text.includes("the surprises")
+    ) {
+      room.remove();
+    }
+  });
+
+  /* اصلاح ورود */
+  const login = document.getElementById("login");
+  const website = document.getElementById("website");
+  const welcome = document.getElementById("welcome-screen");
+  const password = document.getElementById("password");
+  const button = document.getElementById("login-button");
+  const error = document.getElementById("error");
+
+  function openWebsite() {
+    if (password.value.trim() === "27/7/2026") {
+
+      error.textContent = "";
+      login.classList.add("hidden");
+      website.classList.remove("hidden");
+
+      if (welcome) {
+        welcome.classList.remove("hidden");
+        welcome.classList.remove("leaving");
+
+        setTimeout(function() {
+          welcome.classList.add("leaving");
+
+          setTimeout(function() {
+            welcome.classList.add("hidden");
+            welcome.classList.remove("leaving");
+          }, 900);
+
+        }, 3500);
+      }
+
+    } else {
+      error.textContent = "That's not the right password.";
+    }
+  }
+
+  if (button) {
+    button.addEventListener("click", openWebsite);
+  }
+
+  if (password) {
+    password.addEventListener("keydown", function(event) {
+      if (event.key === "Enter") {
+        openWebsite();
+      }
+    });
+  }
+
+});
+</script>
